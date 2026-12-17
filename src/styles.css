@@ -2627,6 +2627,12 @@ a:focus-visible,
   --fs-monolith: 210px;
 }
 
+/* Slimmer bars, so the canvas keeps as much of the screen as possible */
+.app-shell.is-canvas {
+  --header: 58px;
+  --footer: 62px;
+}
+
 /* Stage */
 .is-canvas .stage {
   position: relative;
@@ -2758,9 +2764,9 @@ a:focus-visible,
   right: 76px;
   bottom: 0;
   height: 62px;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-20);
   border-top: 1px solid var(--border);
   font-size: 12.5px;
@@ -2779,31 +2785,6 @@ a:focus-visible,
 
 .canvas-foot-mark svg {
   color: var(--accent);
-}
-
-.canvas-foot-chapter {
-  opacity: 0.8;
-}
-
-.canvas-foot-progress {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: var(--space-16);
-}
-
-.canvas-foot-count {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1;
-  color: var(--text);
-}
-
-.canvas-foot-count span {
-  color: var(--muted);
-  font-size: 15px;
-  margin-left: var(--space-2);
 }
 
 /* "Bir basamak yukarı": every slide is one more step */
@@ -2834,57 +2815,6 @@ a:focus-visible,
   background: var(--accent);
   height: calc(9px + var(--i) * 1.4px);
   box-shadow: 0 0 14px var(--accent);
-}
-
-/* Controls: overlay that steps aside while presenting */
-.app-shell.chrome-overlay {
-  position: relative;
-  display: block;
-}
-
-.chrome-overlay .stage {
-  position: absolute;
-  inset: 0;
-}
-
-.chrome-overlay .app-header,
-.chrome-overlay .app-footer {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 20;
-  border: 0;
-  background: color-mix(in srgb, var(--stage-bg) 78%, transparent);
-  backdrop-filter: blur(14px) saturate(1.2);
-  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
-}
-
-.chrome-overlay .app-header {
-  top: 0;
-  height: var(--header);
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-}
-
-.chrome-overlay .app-footer {
-  bottom: 0;
-  height: var(--footer);
-  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-}
-
-.chrome-idle .app-header {
-  opacity: 0;
-  transform: translateY(-100%);
-  pointer-events: none;
-}
-
-.chrome-idle .app-footer {
-  opacity: 0;
-  transform: translateY(100%);
-  pointer-events: none;
-}
-
-.chrome-idle .stage {
-  cursor: none;
 }
 
 /* ---------- Slide-by-slide refinements on the canvas ---------- */

@@ -25,8 +25,6 @@ const THEME_STORAGE_KEY = 'theme';
 const CANVAS_W = 1366;
 const CANVAS_H = 768;
 const CANVAS_QUERY = '(min-width: 768px) and (orientation: landscape)';
-const HOVER_QUERY = '(hover: hover) and (pointer: fine)';
-const CHROME_IDLE_MS = 2600;
 
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(() => window.matchMedia?.(query).matches ?? false);
@@ -127,11 +125,8 @@ export function App() {
   const [indexOpen, setIndexOpen] = useState(false);
   const [originalOpen, setOriginalOpen] = useState(false);
   const [scale, setScale] = useState(1);
-  const [chromeIdle, setChromeIdle] = useState(false);
   const [direction, setDirection] = useState('forward');
   const isCanvas = useMediaQuery(CANVAS_QUERY);
-  const canHover = useMediaQuery(HOVER_QUERY);
-  const chromeOverlay = isCanvas && canHover;
   const prevSlideRef = useRef(null);
 
   const stageRef = useRef(null);
@@ -237,7 +232,7 @@ export function App() {
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, [isCanvas, chromeOverlay]);
+  }, [isCanvas]);
 
   // Rising or descending entrance, depending on which way the talk moves
   useEffect(() => {
@@ -246,38 +241,6 @@ export function App() {
     }
     prevSlideRef.current = current;
   }, [current]);
-
-  // Presenter mode: controls step aside after a moment without mouse movement.
-  // Keyboard and clicker navigation never wakes them.
-  useEffect(() => {
-    if (!chromeOverlay) {
-      setChromeIdle(false);
-      return undefined;
-    }
-    let timer;
-    const schedule = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (document.querySelector('.app-header:hover, .app-footer:hover, dialog[open]')) {
-          schedule();
-          return;
-        }
-        setChromeIdle(true);
-      }, CHROME_IDLE_MS);
-    };
-    const wake = () => {
-      setChromeIdle(false);
-      schedule();
-    };
-    wake();
-    window.addEventListener('mousemove', wake);
-    window.addEventListener('pointerdown', wake);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('mousemove', wake);
-      window.removeEventListener('pointerdown', wake);
-    };
-  }, [chromeOverlay]);
 
   const goTo = useCallback(
     (nextNumber) => {
@@ -369,8 +332,6 @@ export function App() {
         className={[
           'app-shell',
           isCanvas ? 'is-canvas' : '',
-          chromeOverlay ? 'chrome-overlay' : '',
-          chromeIdle ? 'chrome-idle' : '',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -476,14 +437,7 @@ export function App() {
                   <Stairs size={15} weight="bold" />
                   Bir Basamak Yukarı
                 </span>
-                <span className="canvas-foot-chapter">{activeChapter.label}</span>
-                <span className="canvas-foot-progress">
-                  <StepProgress current={current} total={total} />
-                  <span className="canvas-foot-count tabular">
-                    {paddedCurrent}
-                    <span>/{paddedTotal}</span>
-                  </span>
-                </span>
+                <StepProgress current={current} total={total} />
               </div>
             </div>
           )}
