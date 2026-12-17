@@ -665,6 +665,18 @@ function ClosingSlide({ slide }) {
           </a>
         ) : null}
       </div>
+      {b[4] ? (
+        <a
+          className="closing-qr"
+          href={`https://${b[4]}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub deposuna giden QR kod"
+        >
+          <img src="/assets/qr-repo.svg" alt={`QR kod: ${b[4]}`} width="200" height="200" />
+          <span>Kodu tara</span>
+        </a>
+      ) : null}
       <footer className="cover-meta">
         <div className="cover-speaker">
           <p className="cover-speaker-name" data-source-block="15:2">{b[2]}</p>
