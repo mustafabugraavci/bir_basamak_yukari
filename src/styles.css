@@ -940,6 +940,84 @@ a:focus-visible,
   color: var(--danger);
 }
 
+.venture-video-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-0);
+  border: 1px solid var(--border);
+  border-radius: var(--control-r);
+  background: var(--raised-2);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.14s var(--ease), transform 0.14s var(--ease);
+}
+
+.venture-video-thumb:hover {
+  border-color: var(--accent);
+}
+
+.venture-video-thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.venture-video-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.venture-video-play {
+  position: absolute;
+  left: var(--space-8);
+  bottom: var(--space-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--pill-r);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.modal.modal-video {
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+}
+
+.modal-video-frame {
+  position: relative;
+  border-radius: var(--r);
+  background: #000;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 64px var(--shadow-color);
+  overflow: hidden;
+}
+
+.modal-video-player {
+  display: block;
+  height: calc(100dvh - 64px);
+  max-width: calc(100vw - 34px);
+  aspect-ratio: 422 / 848;
+  object-fit: contain;
+  background: #000;
+}
+
+.modal-video-close {
+  position: absolute;
+  top: var(--space-10);
+  right: var(--space-10);
+  background: var(--surface);
+}
+
 /* Slide 6: 4-Stop Historical Timeline */
 .timeline-track {
   margin: var(--space-0);

@@ -205,6 +205,7 @@ export function App() {
   useEffect(() => {
     const onKeyDown = (event) => {
       if (indexOpen || originalOpen) return;
+      if (document.querySelector('dialog[open]')) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = event.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target?.isContentEditable) {

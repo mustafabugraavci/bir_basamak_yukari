@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import express from 'express';
 import cookieSession from 'cookie-session';
 import { loginPage, loginStyles } from './login-page.mjs';
+import { isSameOrigin } from './origin.mjs';
 
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 const RATE_WINDOW_MS = 15 * 60 * 1000;
@@ -14,19 +15,6 @@ function sha256(value) {
 
 function safeEqual(a, b) {
   return crypto.timingSafeEqual(sha256(a), sha256(b));
-}
-
-function getExpectedOrigin(req) {
-  const host = req.get('host');
-  if (!host) return null;
-  const proto = req.protocol || 'http';
-  return `${proto}://${host}`;
-}
-
-function isSameOrigin(req) {
-  const origin = req.get('origin');
-  const expected = getExpectedOrigin(req);
-  return Boolean(origin && expected && origin === expected);
 }
 
 export function createAuth(options = {}) {

@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { isSameOrigin } from './origin.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -14,14 +15,6 @@ const DATASETS = {
   medium: { id: 'medium', label: '10 MB', file: path.join(benchDir, 'data', 'medium.txt') },
   large: { id: 'large', label: '25 MB', file: path.join(benchDir, 'data', 'large.txt') },
 };
-
-function isSameOrigin(req) {
-  const origin = req.get('origin');
-  const host = req.get('host');
-  if (!origin || !host) return false;
-  const proto = req.protocol || 'http';
-  return origin === `${proto}://${host}`;
-}
 
 function countNonEmptyLines(code) {
   return code

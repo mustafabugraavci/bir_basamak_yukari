@@ -6,6 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
 import { createAuth } from '../server/auth.mjs';
+import { loadEnv } from '../server/env.mjs';
+import os from 'node:os';
 import { createBenchmarkRouter } from '../server/benchmark.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -370,6 +372,51 @@ test('TRUST_PROXY=1 with x-forwarded-proto: https emits Secure cookie', async ()
       setCookies.some((c) => /;\s*secure\b/i.test(c)),
       `Expected Secure attribute in Set-Cookie, got: ${setCookies.join(', ')}`
     );
+  } finally {
+    await srv.close();
+  }
+});
+
+test('.env credentials win over an OS-provided USERNAME', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gdg-env-'));
+  const file = path.join(dir, '.env');
+  fs.writeFileSync(file, "USERNAME=presenter\nPASS='Secret#2026$'\nPORT=4321\n");
+  const prev = { USERNAME: process.env.USERNAME, PASS: process.env.PASS, PORT: process.env.PORT };
+  process.env.USERNAME = 'os-login-name';
+  process.env.PASS = 'stale';
+  process.env.PORT = '1234';
+  try {
+    loadEnv(file);
+    assert.equal(process.env.USERNAME, 'presenter');
+    assert.equal(process.env.PASS, 'Secret#2026$');
+    assert.equal(process.env.PORT, '1234', 'non-credential keys keep normal precedence');
+  } finally {
+    for (const [k, v] of Object.entries(prev)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('login works behind a TLS-terminating proxy (https Origin, plain http to Node)', async () => {
+  const srv = await startTestServer();
+  try {
+    const page = await fetch(`${srv.baseUrl}/login`);
+    const cookie = mergeCookies('', page.headers.getSetCookie());
+    const csrf = extractCsrf(await page.text());
+    const res = await fetch(`${srv.baseUrl}/login`, {
+      method: 'POST',
+      redirect: 'manual',
+      headers: {
+        'content-type': 'application/x-www-form-urlencoded',
+        cookie,
+        origin: srv.baseUrl.replace('http://', 'https://'),
+      },
+      body: new URLSearchParams({ _csrf: csrf, username: 'presenter', password: 'correct-horse-battery-staple' }),
+    });
+    assert.equal(res.status, 303);
+    assert.equal(res.headers.get('location'), '/');
   } finally {
     await srv.close();
   }

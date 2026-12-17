@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   BookOpenText,
@@ -7,11 +7,13 @@ import {
   Compass,
   Cpu,
   Lightbulb,
+  Play,
   Question,
   Scales,
   Sparkle,
   Stairs,
   WarningCircle,
+  X,
 } from '@phosphor-icons/react';
 import { BenchmarkSlide } from './BenchmarkSlide.jsx';
 
@@ -164,6 +166,86 @@ function JobNoticeSlide({ slide }) {
   );
 }
 
+/* Slide 5, venture 1: exoskeleton demo video (silent loop, presenter talks over it) */
+const EXO_VIDEO_SRC = '/media/exoskeleton.mp4';
+const EXO_POSTER_SRC = '/media/exoskeleton-poster.jpg';
+
+function ExoskeletonVideo({ title }) {
+  const [open, setOpen] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    else if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="venture-video-thumb"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-label={`${title} videosunu oynat`}
+      >
+        <video
+          className="venture-video-preview"
+          src={EXO_VIDEO_SRC}
+          poster={EXO_POSTER_SRC}
+          muted
+          loop
+          autoPlay
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+        <span className="venture-video-play" aria-hidden="true">
+          <Play size={16} weight="fill" />
+          <span>Video</span>
+        </span>
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        className="modal modal-video"
+        closedby="any"
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setOpen(false);
+        }}
+        aria-label={`${title} videosu`}
+      >
+        <div className="modal-video-frame">
+          {open ? (
+            <video
+              className="modal-video-player"
+              src={EXO_VIDEO_SRC}
+              poster={EXO_POSTER_SRC}
+              muted
+              loop
+              autoPlay
+              playsInline
+              controls
+            />
+          ) : null}
+          <button
+            type="button"
+            className="icon-btn modal-video-close"
+            onClick={() => setOpen(false)}
+            aria-label="Videoyu kapat"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
 /* Slide 5: 5-Venture Progression + Common Denominator Banner */
 function VenturesSlide({ slide }) {
   const b = slide.blocks;
@@ -195,6 +277,7 @@ function VenturesSlide({ slide }) {
               restClass="line-domain"
               as="p"
             />
+            {v.num === 2 ? <ExoskeletonVideo title={b[v.title]} /> : null}
             <span className="venture-tag" data-source-block={`5:${v.tag}`}>
               {b[v.tag]}
             </span>
