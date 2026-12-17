@@ -112,7 +112,7 @@ function MonolithSlide({ slide }) {
   );
 }
 
-/* Slide 4: Archival 1940s Job Notice + Salary Comparison */
+/* Slide 4: Archival 1940s Job Notice + Salary Ladder */
 function JobNoticeSlide({ slide }) {
   const b = slide.blocks;
   const rows = [
@@ -124,12 +124,11 @@ function JobNoticeSlide({ slide }) {
   const salaries = [
     { value: 12, label: 13, tone: 'standard' },
     { value: 14, label: 15, tone: 'accent' },
-    { value: 16, label: 17, tone: 'danger' },
   ];
 
   return (
     <article className="slide slide-job">
-      <SlideHeader slide={slide} titleIndex={0} folioIndex={19} />
+      <SlideHeader slide={slide} titleIndex={0} folioIndex={17} />
       <div className="job-grid">
         <section className="job-card" aria-label="1940'lar iş ilanı">
           <div className="job-card-head">
@@ -161,7 +160,7 @@ function JobNoticeSlide({ slide }) {
           ))}
         </aside>
       </div>
-      <p className="source-footnote" data-source-block="4:18">{b[18]}</p>
+      <p className="source-footnote" data-source-block="4:16">{b[16]}</p>
     </article>
   );
 }

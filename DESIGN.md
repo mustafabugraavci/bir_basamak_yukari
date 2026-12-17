@@ -6,7 +6,7 @@ An **Archival Editorial Keynote** system crafted for Mustafa Buğra Avcı's Goog
 The deck traces a 230-year arc from Prony's human computers and NACA Langley's 1940s job notices through programming abstraction rungs (Machine Code → Assembly → Fortran → C → Python → Natural Language & AI) to Brooks, Jevons, Bainbridge, Plato, and present-day AI evidence. The design honors the source deck's deep-slate and warm-ochre editorial identity while elevating it with museum-grade serif + geometric sans typography, zero synthetic imagery, crisp architectural hairlines, and a signature ascending staircase geometry.
 
 - **Single disciplined primary accent**: Warm Ochre (`--accent`), used for abstraction inflection points (`1945 ENIAC`, `2020'ler AI`, `Kılavuz`, `Yapay zekâ` column, `%123`, `Sorular?`).
-- **One restrained semantic contrast tone**: Archival Vermilion (`--danger`), reserved strictly for honest counter-data (`Dürüst karşı veri`), historical wage disparity (`2.600 $`), and candid failure (`Başarısız oldu`).
+- **One restrained semantic contrast tone**: Archival Vermilion (`--danger`), reserved strictly for honest counter-data (`Dürüst karşı veri`), and candid failure (`Başarısız oldu`).
 - **Zero decorative clutter**: No drop-shadow soup, no rainbow palettes, no synthetic illustrations, no raster slide screenshots in slide content. Original PowerPoint slide renders appear **only** inside the labeled "Orijinal Slayt" preview dialog.
 
 ---
@@ -40,7 +40,7 @@ Self-hosted variable fonts (full Turkish `ğ ı İ ş ç ö ü â` coverage, zer
 - **UI / Body Sans (`--font-sans`)**: `'Manrope Variable'`, `system-fallback`, `'DejaVu Sans'`, sans-serif — used for labels, body paragraphs, tables, and navigation chrome (with clean IPA fallback for `/kəmˈpjuːt/`).
 - **Code Monospace (`--font-mono`)**: `'JetBrains Mono'`, `ui-monospace`, `'Cascadia Code'`, `Menlo`, `Consolas`, monospace — used strictly inside the live Assembly / C / Python benchmark code inspector.
 - `font-variant-numeric: tabular-nums` enforced on counters, years, financial figures, and percentages.
-- `white-space: nowrap; flex-shrink: 0` enforced on numeric ranges (`1.440 $`, `3.200 $`, `2.600 $`, `60–90`, `25–50`, `3–4`, `%123`, `%34`, `%55`, `+89 milyon`).
+- `white-space: nowrap; flex-shrink: 0` enforced on numeric ranges (`1.440 $`, `3.200 $`, `60–90`, `25–50`, `3–4`, `%123`, `%34`, `%55`, `+89 milyon`).
 
 ---
 
@@ -84,7 +84,7 @@ Every `font-size`, `letter-spacing`, `padding`, `margin`, and `gap` in `src/styl
 1. **Slide 1 — Editorial Cover**: Asymmetric editorial title canvas with subtle architectural ascending-step hairlines on right, GDG eyebrow, `Bir Basamak Yukarı`, subtitle, and bottom speaker signature bar.
 2. **Slide 2 — Phonetic Monolith (`Compute`)**: Centered giant editorial serif word with IPA & Turkish pronunciation beneath a delicate hairline.
 3. **Slide 3 — Phonetic Monolith (`Computer`)**: Matching theatrical frame with subtle architectural step indicator highlighting the shift from verb (`Compute`) to human occupation (`Computer`).
-4. **Slide 4 — Archival Job Notice + Salary Comparison**: Left dashed-border 1940s NACA Langley posting card (`dl` definition list) paired with right 3-tier annual salary column (`1.440 $`, `3.200 $`, vermilion-accented `2.600 $` disparity) and NASA History citation.
+4. **Slide 4 — Archival Job Notice + Salary Comparison**: Left dashed-border 1940s NACA Langley posting card (`dl` definition list) paired with right 2-tier annual salary column (`1.440 $` Junior Computer, ochre-accented `3.200 $` Chief Computer) and NASA History citation.
 5. **Slide 5 — 5-Venture Progression + Common Denominator Banner**: 5 horizontal cards (`1..5`) with status tags (including candid vermilion `Başarısız oldu` and ochre-highlighted `Kılavuz`) anchored by a full-width thesis banner.
 6. **Slide 6 — 4-Stop Connected Historical Timeline**: `1790'lar` → `1881` → `1935` → `1945 ENIAC` (ochre inflection stop) on a connected horizontal rail, anchored by the first-step takeaway callout.
 7. **Slide 7 — 7-Rung Ascending Abstraction Staircase**: Signature visual metaphor — 6 progressively rising columns (`Makine kodu` through ochre `Doğal dil ve yapay zekâ`) with `DEVREDİLEN` captions perched above each riser, culminating in a dashed-border `?` future rung.

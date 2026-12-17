@@ -14,7 +14,7 @@ Herkese merhaba. Başlamadan bir soru: Bu hafta yapay zekâya kod yazdıran el k
 
 *\[Elleri say, gülümse.\]*
 
-Güzel. O zaman doğru yerdeyiz. Bugün size araçların hikâyesini anlatacağım: makineye her iş devrettiğimizde bize ne olduğunu. Başlık “Bir Basamak Yukarı”. Neden basamak dediğimi sona doğru göreceksiniz.
+Güzel. O zaman doğru yerdeyiz. Bugün size araçların hikâyesinden bir kesit anlatacağım: makineye her iş devrettiğimizde bize ne olduğunu. Başlık “Bir Basamak Yukarı”. Neden basamak dediğimi sona doğru göreceksiniz.
 
 *\[Slayt 2: Compute. Kelimeyi okuttur, birkaç saniye sessiz kal.\]*
 
@@ -36,9 +36,9 @@ Ama size küçük bir sürprizim var: Bu kelime önce bir makinenin değil, bir 
 
 Aranan nitelikler de tanıdık: matematik ya da fen eğitimi. İşe alınanların çoğu en az lisans mezunu. Herkes Civil Service sınavına giriyor. İşe alımcılar kampüsleri geziyor, dergilere ilan veriyor. Yani bir nevi 1940’ların yazılım şirketi işe alımı.
 
-*\[Sağdaki rakamları sırayla göster.\]*
+*\[Sağdaki iki rakamı sırayla göster.\]*
 
-Maaşlara bakalım. Junior Computer yılda 1.440 dolar alıyor. En üst basamaktaki Chief Computer 3.200 dolar. Ve üçüncü rakam: Benzer niteliklerdeki erkekler “Junior Engineer” unvanıyla 2.600 dolardan başlıyordu. Bu işi yapanların çoğu kadındı. Aynı eğitim, aynı sınav; farklı unvan, farklı maaş.
+Maaşlara bakalım. Junior Computer yılda 1.440 dolar alıyor. En üst basamaktaki Chief Computer 3.200 dolar. Yani bu meslekte de bir kariyer merdiveni vardı.
 
 Buradan çıkaracağımız ders şu: Computer, bir “insan hesap makinesi” değildi. Eğitimli, sınavı geçmiş, verinin başında oturan bir bilgi işçisiydi. İşi tekrarlıydı, kurallıydı ve hataya açıktı. Yani tam da otomatikleştirilmeye aday bir işti.
 
@@ -52,19 +52,20 @@ Ben Mustafa Buğra Avcı. 29 yaşındayım, elektrik-elektronik mühendisliği o
 
 **1. Alt ekstremite dış iskeleti.** İlk girişimim, engelli çocuklar için bir fizik tedavi robotuydu. Robotun bütün yazılımını ben yazdım, hem de yapay zekâ öncesi. Doktorlardan aldığım bilgiyi matematiğe, matematiği koda çevirdim. *\[Kartın üstündeki videoya tıkla: 20 saniye, sessiz döngü. Üzerine konuş, sonra Esc ile kapat.\]*
 
-**2. eurasan.com.** Sonra bir B2B ticaret platformu kurmak istedim. Başarılı olamadım. Bunu bilerek sahnede söylüyorum, çünkü bu hikâyenin dürüst kısmı bu.
+**2. eurasan.com.** Sonra bir B2B ticaret platformu kurmak istedim. Amacım işletmeler arası bir ihale platformu oluşturmaktı. Başarılı olamadım. İçerisi bir hayalet kasaba şu an ama hala canlı isterseniz girip inceleyebilirsiniz.
 
-**3. Kılavuz.** Sonra çok sevdiğim, çok saydığım bir akademisyen arkadaşımdan dernek kurma teklifi geldi. Derneğimiz için Avrupa Birliği’nden hibe almak istedik. Ama bunun için TÜBİTAK ya da KOSGEB tarzı bir proje yazmamız gerekiyordu ve bu iş tamamen manueldi. Bir geliştirici olarak ilk refleksim şu oldu: “Bunu neden otomatikleştirmiyoruz?” Hibe projesi yazan bir yapay zekâ ajanı geliştirdim. kilavuz.app böyle doğdu.
+**3. Kılavuz.** Paralel olarak çok sevdiğim, saydığım bir akademisyen arkadaşımdan dernek kurma teklifi geldi. Derneğimizin adı ALVA. Derneğimiz için Avrupa Birliği’nden hibe almak istedik. Ama bunun için TÜBİTAK ya da KOSGEB tarzı bir proje yazmamız gerekiyordu ve bu iş tamamen manueldi. Bir geliştirici olarak ilk refleksim şu oldu: “Bunu neden otomatikleştirmiyoruz?” Hibe projesi yazan bir yapay zekâ ajanı geliştirdim. kilavuz.app böyle doğdu.
 
-**4. Optozon.** Sonra sevdiğim bir abimle optikçiler için bir yazılım geliştirdik: optozon.com.tr.
+**4. Optozon.** Sonra sevdiğim bir abimle optikçiler için bir yazılım geliştirdik. Amacı bayiler arasında alışveriş yaptırıp alt bayi oluşturmaktı. Tek bir dikey için pazaryeri. optozon.com.tr.
 
-**5. Üç–dört yeni girişim.** Şu an farklı alanlarda üç–dört girişimle çalışıyorum. Henüz hiçbirinden bahsedemiyorum.
+**5. Üç–dört yeni girişim.** Şu an farklı alanlarda üç–dört girişimle çalışıyorum. Henüz hiçbirinden bahsedemiyorum. 
+Sadece Bursa Combinator diye bir oluşumdan bahsetmek istiyorum. Hiç bir yerde paylaşmadan yürüttüğümüz bir operasyon, bir websitemiz var ama şifreyle giriş yapılabiliyor ve şifreyi sadece ben atayabilirim. Özgün bir girişimcilik ekosistemi kurmak istiyoruz ve bunu değerli insanlarla ilerletiyoruz. Şimdilik bu kadar. 
 
 *\[Alttaki şeridi göster.\]*
 
-Bunların ortak paydası şu: Bulunduğum yerdeki problemi bulup çözmek. Araç her seferinde değişti: önce elektronik, sonra web, sonra yapay zekâ. Yöntem aynı kaldı.
+Bunların ortak paydası şu: Bulunduğum yerdeki problemi bulup çözmek. Araç her seferinde değişti: önce gömülü yazılım, sonra web, sonra yapay zekâ. Yöntem aynı kaldı.
 
-*\[Motivasyon cümlesi, 20 saniye: Nazım Hikmet’in ağaç dikme dizesine burada değin. Dizeyi slayta kendin yaz; tam ifadesini ve hangi şiirden olduğunu önce kontrol et. Metne yazmadım.\]*
+Amacım ve motivasyonuma gelecek olursak, sevsek de sevmesek de içinde bulunduğumuz güzel bir dünya bir ülke var bir şehir var. Birileri bizim için bir şeyler yaptı, bıraktı ve onları kullanıyoruz. bende bir şeyler bırakmak istiyorum. Nazım Hikmetin dediği gibi bir dikili ağacımız olsun.
 
 **Köprü:** “Kılavuz’u özellikle anlattım. Elle hibe projesi yazmak, bugünün ‘computer’ mesleği gibiydi: kurallı, tekrarlı, hataya açık bir bilgi işi. O zaman başa dönelim: O mesleğe gerçekte ne oldu?”
 
