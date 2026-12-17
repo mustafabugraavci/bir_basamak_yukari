@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/manrope';
 import './styles.css';
 import { App, ErrorBoundary } from './App.jsx';

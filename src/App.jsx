@@ -20,6 +20,38 @@ import { Slide } from './slides/Slide.jsx';
 import { CHAPTERS, SLIDE_TITLES, getChapterForSlide } from './slides/chapters.js';
 
 const THEME_STORAGE_KEY = 'theme';
+// Every slide is laid out on a fixed 16:9 canvas and scaled to the screen, so a
+// projector, a laptop and a TV all show the same composition at full size.
+const CANVAS_W = 1366;
+const CANVAS_H = 768;
+const CANVAS_QUERY = '(min-width: 768px) and (orientation: landscape)';
+const HOVER_QUERY = '(hover: hover) and (pointer: fine)';
+const CHROME_IDLE_MS = 2600;
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia?.(query).matches ?? false);
+  useEffect(() => {
+    const mql = window.matchMedia?.(query);
+    if (!mql) return undefined;
+    const onChange = () => setMatches(mql.matches);
+    onChange();
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, [query]);
+  return matches;
+}
+
+function StepProgress({ current, total }) {
+  return (
+    <ol className="step-progress" aria-hidden="true">
+      {Array.from({ length: total }, (_, idx) => {
+        const num = idx + 1;
+        const state = num === current ? 'is-current' : num < current ? 'is-past' : '';
+        return <li key={num} className={state} style={{ '--i': idx }} />;
+      })}
+    </ol>
+  );
+}
 const PPTX_DOWNLOAD_HREF = '/Bir%20Basamak%20Yukari.pptx';
 
 function readInitialTheme() {
@@ -94,6 +126,13 @@ export function App() {
   const [toast, setToast] = useState('');
   const [indexOpen, setIndexOpen] = useState(false);
   const [originalOpen, setOriginalOpen] = useState(false);
+  const [scale, setScale] = useState(1);
+  const [chromeIdle, setChromeIdle] = useState(false);
+  const [direction, setDirection] = useState('forward');
+  const isCanvas = useMediaQuery(CANVAS_QUERY);
+  const canHover = useMediaQuery(HOVER_QUERY);
+  const chromeOverlay = isCanvas && canHover;
+  const prevSlideRef = useRef(null);
 
   const stageRef = useRef(null);
   const indexDialogRef = useRef(null);
@@ -186,6 +225,60 @@ export function App() {
 
   const total = deck?.length || 16;
 
+  // Fit the fixed canvas into the stage
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !isCanvas) return undefined;
+    const fit = () => {
+      const { clientWidth: w, clientHeight: h } = stage;
+      if (w && h) setScale(Math.min(w / CANVAS_W, h / CANVAS_H));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [isCanvas, chromeOverlay]);
+
+  // Rising or descending entrance, depending on which way the talk moves
+  useEffect(() => {
+    if (prevSlideRef.current !== null && prevSlideRef.current !== current) {
+      setDirection(current > prevSlideRef.current ? 'forward' : 'back');
+    }
+    prevSlideRef.current = current;
+  }, [current]);
+
+  // Presenter mode: controls step aside after a moment without mouse movement.
+  // Keyboard and clicker navigation never wakes them.
+  useEffect(() => {
+    if (!chromeOverlay) {
+      setChromeIdle(false);
+      return undefined;
+    }
+    let timer;
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (document.querySelector('.app-header:hover, .app-footer:hover, dialog[open]')) {
+          schedule();
+          return;
+        }
+        setChromeIdle(true);
+      }, CHROME_IDLE_MS);
+    };
+    const wake = () => {
+      setChromeIdle(false);
+      schedule();
+    };
+    wake();
+    window.addEventListener('mousemove', wake);
+    window.addEventListener('pointerdown', wake);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('mousemove', wake);
+      window.removeEventListener('pointerdown', wake);
+    };
+  }, [chromeOverlay]);
+
   const goTo = useCallback(
     (nextNumber) => {
       const clamped = Math.max(1, Math.min(total, nextNumber));
@@ -217,6 +310,16 @@ export function App() {
         case 'PageDown':
           event.preventDefault();
           goTo(current + 1);
+          break;
+        case ' ':
+          if (event.target?.closest?.('button, a, summary, [role="button"]')) return;
+          event.preventDefault();
+          goTo(event.shiftKey ? current - 1 : current + 1);
+          break;
+        case 'f':
+        case 'F':
+          event.preventDefault();
+          toggleFullscreen();
           break;
         case 'ArrowLeft':
         case 'PageUp':
@@ -262,7 +365,16 @@ export function App() {
 
   return (
     <>
-      <div className="app-shell">
+      <div
+        className={[
+          'app-shell',
+          isCanvas ? 'is-canvas' : '',
+          chromeOverlay ? 'chrome-overlay' : '',
+          chromeIdle ? 'chrome-idle' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         <a className="skip-link" href="#slide-stage">
           Slayta geç
         </a>
@@ -344,8 +456,35 @@ export function App() {
               <div className="skeleton-bar skeleton-body" />
             </div>
           ) : (
-            <div className="slide-wrap" key={activeSlide.number}>
-              <Slide slide={activeSlide} />
+            <div
+              className="deck-canvas"
+              style={isCanvas ? { '--k': scale } : undefined}
+              data-dir={direction}
+              data-slide={activeSlide.number}
+            >
+              <div className="canvas-atmos" aria-hidden="true" />
+              {activeSlide.number !== 1 && activeSlide.number !== total ? (
+                <span className="canvas-folio tabular" aria-hidden="true" key={`f${activeSlide.number}`}>
+                  {paddedCurrent}
+                </span>
+              ) : null}
+              <div className="slide-wrap" key={activeSlide.number}>
+                <Slide slide={activeSlide} />
+              </div>
+              <div className="canvas-foot" aria-hidden="true">
+                <span className="canvas-foot-mark">
+                  <Stairs size={15} weight="bold" />
+                  Bir Basamak Yukarı
+                </span>
+                <span className="canvas-foot-chapter">{activeChapter.label}</span>
+                <span className="canvas-foot-progress">
+                  <StepProgress current={current} total={total} />
+                  <span className="canvas-foot-count tabular">
+                    {paddedCurrent}
+                    <span>/{paddedTotal}</span>
+                  </span>
+                </span>
+              </div>
             </div>
           )}
         </main>

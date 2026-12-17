@@ -36,7 +36,7 @@ Default theme is **Dark** (matching the keynote stage aesthetic and Slide 1 / 14
 ## 3. Typography & Self-Hosted Font Stack
 
 Self-hosted variable fonts (full Turkish `ğ ı İ ş ç ö ü â` coverage, zero external CDN requests):
-- **Display / Editorial Serif (`--font-serif`)**: `'Newsreader Variable'`, Georgia, `'Times New Roman'`, serif — used for slide titles (`h1`, `h2`), phonetic monoliths (`Compute` / `Computer`), historical years, KPI numerals, and pull quotes.
+- **Display / Editorial Serif (`--font-serif`)**: `'Newsreader Variable'` (optical-size axis, roman + italic, so display sizes get the high-contrast cut), Georgia, `'Times New Roman'`, serif — used for slide titles (`h1`, `h2`), phonetic monoliths (`Compute` / `Computer`), historical years, KPI numerals, and pull quotes.
 - **UI / Body Sans (`--font-sans`)**: `'Manrope Variable'`, `system-fallback`, `'DejaVu Sans'`, sans-serif — used for labels, body paragraphs, tables, and navigation chrome (with clean IPA fallback for `/kəmˈpjuːt/`).
 - **Code Monospace (`--font-mono`)**: `'JetBrains Mono'`, `ui-monospace`, `'Cascadia Code'`, `Menlo`, `Consolas`, monospace — used strictly inside the live Assembly / C / Python benchmark code inspector.
 - `font-variant-numeric: tabular-nums` enforced on counters, years, financial figures, and percentages.
@@ -100,7 +100,10 @@ Every `font-size`, `letter-spacing`, `padding`, `margin`, and `gap` in `src/styl
 ---
 
 ## 6. Responsive, Motion, Print & Security Contracts
-- **5-Tier Responsive Matrix**: Wide desktop (`>=1600px`), Standard desktop (`1440×900`, `0px` vertical scroll), Compact laptop (`max-height: 800px` & `min-width: 1024px` — zero vertical clipping at `1280×720`), Tablet (`768–1100px`), and Phone (`<=767px` — 1-col collapse, verticalized timeline & staircase, horizontal table scroll cue `↔`).
-- **Reduced Motion**: Subtle `0.28s` fade-up under `prefers-reduced-motion: no-preference`; disabled cleanly under `prefers-reduced-motion: reduce`.
+- **Presentation Canvas (landscape ≥ 768px)**: Every slide is composed on a fixed `1366×768` 16:9 canvas and scaled with `transform: scale(--k)` to fill the screen, letterboxed on other ratios. A 1080p projector, a 1280×720 laptop and a 4:3 beamer show the identical composition; type tokens are redefined in canvas px on `.is-canvas` (body `17.5px`, titles `46px`, cover `132px`, monolith `210px`), and roomier slides raise their own reading sizes.
+- **Canvas atmosphere**: faint blueprint grid (`--grid-line`), SVG film grain (`--grain-opacity`), warm/cool corner light (`--glow-warm`, `--glow-cool`), an outlined italic ghost folio numeral, and a running foot with the **staircase progress** — one rising step per slide, the current step lit in ochre.
+- **Presenter chrome**: on mouse/trackpad devices the header and footer float over the stage and step aside after 2.6 s without mouse movement (cursor hides too); keyboard and clicker navigation never wakes them. `→ / PageDown / Space` next, `← / PageUp / Shift+Space` back, `F` fullscreen.
+- **Flow fallback**: portrait tablets (`768–1100px`) and phones (`≤ 767px`) keep the scrolling 1-column layout.
+- **Motion**: content rises one step on entry (staggered `step-rise`, descending when navigating back); the cover staircase grows in. All disabled under `prefers-reduced-motion: reduce`.
 - **Print-to-PDF**: Hidden `.print-deck` renders all 15 slides forced into Light theme on A4 landscape (`297mm × 177mm`) with shell chrome hidden.
 - **Fail-Closed Auth (Self-Hosted / Local Node)**: Express + `cookie-session` + in-memory session store (8h) + CSRF + timing-safe SHA-256 + 5-attempt/15m IP rate limit + zero-asset `/login` page with strict CSP. Credentials loaded exclusively from `.env` (`USERNAME`, `PASS`).

@@ -186,9 +186,9 @@ Cevaplar aynı yere varacak: test, tekrarlanabilirlik ve ortak güven. Yani ara�
 
 “Kılavuz’da hibe yazımının hangi kısmını yapay zekâya devrettim? Çıktıyı nasıl doğruladım? Neyi hâlâ kendim yapıyorum?”
 
-- Devrettiğim kısım: ........
-- Doğrulama yöntemim: ........
-- Hâlâ kendimde kalan: ........
+- Devrettiğim kısım: Tamamen projenin yazımı
+- Doğrulama yöntemim: Araç içindeki başka bir yapay zeka ajanı
+- Hâlâ kendimde kalan: Problemi tespit etmek ve çözüm üretmek
 
 **Geçiş:** “Peki bu basamağın üstünde ne var? Ve elimizdeki veri ne diyor?”
 

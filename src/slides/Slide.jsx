@@ -251,9 +251,9 @@ function VenturesSlide({ slide }) {
   const b = slide.blocks;
   const ventures = [
     { num: 2, title: 3, desc: 4, tag: 5, tone: 'standard' },
-    { num: 6, title: 7, desc: 8, tag: 9, tone: 'danger' },
-    { num: 10, title: 11, desc: 12, tag: 13, tone: 'accent' },
-    { num: 14, title: 15, desc: 16, tag: 17, tone: 'standard' },
+    { num: 6, title: 7, desc: 8, tag: 9, tone: 'danger', logo: '/logos/eurasan.png' },
+    { num: 10, title: 11, desc: 12, tag: 13, tone: 'accent', logo: '/logos/kilavuz.png' },
+    { num: 14, title: 15, desc: 16, tag: 17, tone: 'standard', logo: '/logos/optozon.png' },
     { num: 18, title: 19, desc: 20, tag: 21, tone: 'muted' },
   ];
 
@@ -263,9 +263,16 @@ function VenturesSlide({ slide }) {
       <ol className="venture-grid">
         {ventures.map((v) => (
           <li className={`venture-card tone-${v.tone}`} key={v.num}>
-            <span className="venture-badge tabular" data-source-block={`5:${v.num}`}>
-              {b[v.num]}
-            </span>
+            <div className="venture-head">
+              <span className="venture-badge tabular" data-source-block={`5:${v.num}`}>
+                {b[v.num]}
+              </span>
+              {v.logo ? (
+                <span className="venture-logo">
+                  <img src={v.logo} alt={`${b[v.title]} logosu`} width="40" height="40" decoding="async" />
+                </span>
+              ) : null}
+            </div>
             <h3 className="venture-title" data-source-block={`5:${v.title}`}>
               {b[v.title]}
             </h3>
