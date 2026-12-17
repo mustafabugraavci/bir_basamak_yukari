@@ -3,9 +3,9 @@ import {
   ArrowUpRight,
   BookOpenText,
   Briefcase,
-  ChartLineUp,
   Compass,
   Cpu,
+  GithubLogo,
   Lightbulb,
   Play,
   Question,
@@ -388,29 +388,21 @@ function StaircaseSlide({ slide }) {
   );
 }
 
-/* Slide 8: Hero Stat (%123) + Historical Objection Panel */
+/* Slide 8 (app 9): the 1954 compiler objection, and today's answer */
 function GrowthSlide({ slide }) {
   const b = slide.blocks;
   return (
     <article className="slide slide-growth">
-      <SlideHeader slide={slide} titleIndex={0} folioIndex={8} />
-      <div className="growth-grid">
-        <section className="growth-hero" aria-label="Bilişim istihdamı büyümesi">
-          <div className="growth-stat-row">
-            <p className="growth-stat tabular" data-source-block="8:1">{b[1]}</p>
-            <ChartLineUp size={32} weight="light" className="accent-icon" aria-hidden="true" />
-          </div>
-          <p className="growth-lead" data-source-block="8:2">{b[2]}</p>
-          <p className="growth-sub" data-source-block="8:3">{b[3]}</p>
-        </section>
-
-        <aside className="growth-panel" aria-label="Tarihsel derleyici itirazı">
-          <p className="eyebrow" data-source-block="8:4">{b[4]}</p>
-          <blockquote className="growth-quote" data-source-block="8:5">{b[5]}</blockquote>
-          <p className="growth-commentary" data-source-block="8:6">{b[6]}</p>
-        </aside>
-      </div>
-      <p className="source-footnote" data-source-block="8:7">{b[7]}</p>
+      <SlideHeader slide={slide} titleIndex={0} folioIndex={5} />
+      <section className="growth-panel" aria-label="1954'te derleyiciye gelen itiraz">
+        <p className="eyebrow" data-source-block="8:1">{b[1]}</p>
+        <blockquote className="growth-quote" data-source-block="8:2">{b[2]}</blockquote>
+        <div className="growth-answer">
+          <ArrowUpRight size={26} weight="light" className="accent-icon" aria-hidden="true" />
+          <p className="growth-commentary" data-source-block="8:3">{b[3]}</p>
+        </div>
+      </section>
+      <p className="source-footnote" data-source-block="8:4">{b[4]}</p>
     </article>
   );
 }
@@ -660,6 +652,18 @@ function ClosingSlide({ slide }) {
       <div className="closing-copy">
         <h2 className="closing-title" data-source-block="15:0">{b[0]}</h2>
         <p className="closing-prompt" data-source-block="15:1">{b[1]}</p>
+        {b[4] ? (
+          <a
+            className="closing-link"
+            href={`https://${b[4]}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-source-block="15:4"
+          >
+            <GithubLogo size={26} weight="regular" aria-hidden="true" />
+            <span>{b[4]}</span>
+          </a>
+        ) : null}
       </div>
       <footer className="cover-meta">
         <div className="cover-speaker">

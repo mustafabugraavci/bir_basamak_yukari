@@ -651,6 +651,34 @@ a:focus-visible,
   flex-shrink: 0;
 }
 
+.closing-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-12);
+  max-width: 100%;
+  padding: var(--space-12) var(--space-20);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  background: var(--raised);
+  color: var(--text);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+
+.closing-link svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.closing-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
 /* Slides 2 & 3: Phonetic Monolith */
 .slide-monolith {
   min-height: min(560px, calc(100dvh - var(--header) - var(--footer) - 64px));
@@ -1259,59 +1287,13 @@ a:focus-visible,
   line-height: 1;
 }
 
-/* Slide 8: Hero Stat (%123) + Historical Objection */
-.growth-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: var(--space-40);
-  align-items: stretch;
-}
-
-.growth-hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-16);
-}
-
-.growth-stat-row {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-16);
-}
-
-.growth-stat {
-  margin: var(--space-0);
-  font-family: var(--font-serif);
-  font-size: var(--fs-4xl);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: var(--track-tighter);
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.growth-lead {
-  margin: var(--space-0);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--text);
-}
-
-.growth-sub {
-  margin: var(--space-0);
-  font-size: var(--fs-base);
-  line-height: 1.55;
-  color: var(--muted);
-}
-
+/* Slide 8 (app 9): 1954 compiler objection as a pull quote */
 .growth-panel {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--space-20);
-  padding: var(--space-32);
+  gap: var(--space-24);
+  padding: var(--space-40) var(--space-48);
   border-radius: var(--r);
   background: var(--raised);
   border: 1px solid var(--border);
@@ -1327,11 +1309,23 @@ a:focus-visible,
   border-left: 3px solid var(--accent);
 }
 
+.growth-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-14);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--border);
+}
+
+.growth-answer svg {
+  margin-top: var(--space-2);
+}
+
 .growth-commentary {
   margin: var(--space-0);
-  font-size: var(--fs-base);
-  line-height: 1.55;
-  color: var(--muted);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--text);
 }
 
 /* Slide 9: Three Thinkers Triptych */
@@ -2203,26 +2197,6 @@ a:focus-visible,
   background: var(--raised);
 }
 
-.original-figure {
-  margin: var(--space-0);
-  padding: var(--space-20);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--raised);
-  overflow: auto;
-}
-
-.original-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 70dvh;
-  object-fit: contain;
-  border-radius: var(--control-r);
-  border: 1px solid var(--border);
-}
-
 /* Skeleton, Toast, Error */
 .skeleton-wrap {
   width: 100%;
@@ -2345,7 +2319,6 @@ a:focus-visible,
   }
 
   .job-grid,
-  .growth-grid,
   .bench-layout {
     grid-template-columns: 1fr;
   }
@@ -2426,7 +2399,6 @@ a:focus-visible,
   .job-grid,
   .venture-grid,
   .timeline-track,
-  .growth-grid,
   .thinkers-grid,
   .epistemology-grid,
   .kpi-grid,
@@ -2862,6 +2834,14 @@ a:focus-visible,
   max-width: 640px;
 }
 
+.is-canvas .closing-link {
+  margin-top: var(--space-12);
+  padding: var(--space-14) var(--space-28) var(--space-14) var(--space-20);
+  font-size: 25px;
+  letter-spacing: 0.005em;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
 .is-canvas .closing-prompt {
   font-size: 76px;
   font-style: italic;
@@ -3011,18 +2991,24 @@ a:focus-visible,
   font-weight: 500;
 }
 
-/* 8 (deck slide 7→ app 9): growth hero */
-.is-canvas .growth-stat {
-  font-size: 168px;
-  font-weight: 400;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
+/* App slide 9: the 1954 objection, given the whole stage */
+.is-canvas .growth-panel {
+  gap: var(--space-28);
+  padding: var(--space-48) var(--space-56);
 }
 
 .is-canvas .growth-quote {
-  font-size: 27px;
+  font-size: 44px;
   font-style: italic;
   font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  padding-left: var(--space-32);
+  text-wrap: balance;
+}
+
+.is-canvas .growth-commentary {
+  font-size: 25px;
 }
 
 /* Thinkers */

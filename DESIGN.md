@@ -5,9 +5,9 @@ An **Archival Editorial Keynote** system crafted for Mustafa Buğra Avcı's Goog
 
 The deck traces a 230-year arc from Prony's human computers and NACA Langley's 1940s job notices through programming abstraction rungs (Machine Code → Assembly → Fortran → C → Python → Natural Language & AI) to Brooks, Jevons, Bainbridge, Plato, and present-day AI evidence. The design honors the source deck's deep-slate and warm-ochre editorial identity while elevating it with museum-grade serif + geometric sans typography, zero synthetic imagery, crisp architectural hairlines, and a signature ascending staircase geometry.
 
-- **Single disciplined primary accent**: Warm Ochre (`--accent`), used for abstraction inflection points (`1945 ENIAC`, `2020'ler AI`, `Kılavuz`, `Yapay zekâ` column, `%123`, `Sorular?`).
+- **Single disciplined primary accent**: Warm Ochre (`--accent`), used for abstraction inflection points (`1945 ENIAC`, `2020'ler AI`, `Kılavuz`, `Yapay zekâ` column, `Sorular?`).
 - **One restrained semantic contrast tone**: Archival Vermilion (`--danger`), reserved strictly for honest counter-data (`Dürüst karşı veri`), and candid failure (`Başarısız oldu`).
-- **Zero decorative clutter**: No drop-shadow soup, no rainbow palettes, no synthetic illustrations, no raster slide screenshots in slide content. Original PowerPoint slide renders appear **only** inside the labeled "Orijinal Slayt" preview dialog.
+- **Zero decorative clutter**: No drop-shadow soup, no rainbow palettes, no synthetic illustrations, no raster slide screenshots in slide content.
 
 ---
 
@@ -40,7 +40,7 @@ Self-hosted variable fonts (full Turkish `ğ ı İ ş ç ö ü â` coverage, zer
 - **UI / Body Sans (`--font-sans`)**: `'Manrope Variable'`, `system-fallback`, `'DejaVu Sans'`, sans-serif — used for labels, body paragraphs, tables, and navigation chrome (with clean IPA fallback for `/kəmˈpjuːt/`).
 - **Code Monospace (`--font-mono`)**: `'JetBrains Mono'`, `ui-monospace`, `'Cascadia Code'`, `Menlo`, `Consolas`, monospace — used strictly inside the live Assembly / C / Python benchmark code inspector.
 - `font-variant-numeric: tabular-nums` enforced on counters, years, financial figures, and percentages.
-- `white-space: nowrap; flex-shrink: 0` enforced on numeric ranges (`1.440 $`, `3.200 $`, `60–90`, `25–50`, `3–4`, `%123`, `%34`, `%55`, `+89 milyon`).
+- `white-space: nowrap; flex-shrink: 0` enforced on numeric ranges (`1.440 $`, `3.200 $`, `60–90`, `25–50`, `3–4`, `%34`, `%55`, `+89 milyon`).
 
 ---
 
@@ -63,7 +63,7 @@ Every `font-size`, `letter-spacing`, `padding`, `margin`, and `gap` in `src/styl
 - `--fs-xl: 26px` (section lead, phonetic IPA, featured quote)
 - `--fs-2xl: clamp(28px, 2.8vw, 42px)` (slide `h2`)
 - `--fs-3xl: clamp(36px, 3.6vw, 56px)` (KPI figures, years, salaries)
-- `--fs-4xl: clamp(56px, 6.2vw, 96px)` (hero `%123`, closing `Teşekkürler`, cover `h1`)
+- `--fs-4xl: clamp(56px, 6.2vw, 96px)` (closing `Teşekkürler`, cover `h1`)
 - `--fs-monolith: clamp(68px, 10vw, 148px)` (Slide 2 `Compute` & Slide 3 `Computer`)
 
 ### Tracking Tokens
@@ -88,14 +88,14 @@ Every `font-size`, `letter-spacing`, `padding`, `margin`, and `gap` in `src/styl
 5. **Slide 5 — 5-Venture Progression + Common Denominator Banner**: 5 horizontal cards (`1..5`) with status tags (including candid vermilion `Başarısız oldu` and ochre-highlighted `Kılavuz`) anchored by a full-width thesis banner.
 6. **Slide 6 — 4-Stop Connected Historical Timeline**: `1790'lar` → `1881` → `1935` → `1945 ENIAC` (ochre inflection stop) on a connected horizontal rail, anchored by the first-step takeaway callout.
 7. **Slide 7 — 7-Rung Ascending Abstraction Staircase**: Signature visual metaphor — 6 progressively rising columns (`Makine kodu` through ochre `Doğal dil ve yapay zekâ`) with `DEVREDİLEN` captions perched above each riser, culminating in a dashed-border `?` future rung.
-8. **Slide 8 — Hero Stat (`%123`) + Historical Objection Panel**: Split layout pairing the oversized `%123` EU ICT growth stat with the 1954 compiler skepticism pull-quote card and Eurofound/Backus footnote.
+8. **Slide 8 (app 9) — 1954 Compiler Objection**: Full-width pull quote of the 1954 skepticism toward automatic programming, answered below a hairline by today's reality (assembly is gone, programmers multiplied; Jevons), with the Backus footnote.
 9. **Slide 9 — Three Thinkers Triptych**: Three architectural columns (`1986 Fred Brooks`, `1865 W. S. Jevons` featured, `1983 Lisanne Bainbridge`) led by oversized tabular serif years.
 10. **Slide 10 — Two-Column Epistemology Split + Audience Provocation**: `1976 Makine kanıtladı` vs. `Platon: Yazı hafızayı zayıflatır mı?` anchored by a bold ochre-wash provocation banner.
 11. **Slide 11 — 3-Column Semantic Comparison Table**: Accessible `<div class="table-scroll">` comparing `Boyut`, `Önceki araçlar`, and ochre-highlighted `Yapay zekâ` across 5 dimensions.
 12. **Slide 12 — 3-KPI Evidence Strip + Honest Counter-Data Callout**: `%34`, `%55`, `+89 milyon` evidence cards with citations, balanced below by a vermilion-bordered `Dürüst karşı veri` panel (Stanford + METR).
 13. **Slide 13 — 2×2 Numbered Future Scenarios + Open Question**: Four numbered scenario cards (opportunities 1–2, risks 3–4) above the full-width `Açık soru` banner.
 14. **Slide 14 — Editorial Manifesto + Weekly Action Card**: Centered/editorial thesis statement paired with a warm ochre-bordered `BU HAFTA` challenge frame.
-15. **Slide 15 — Editorial Closing (`Teşekkürler / Sorular?`)**: Mirrors Slide 1's architectural poise with speaker attribution and full talk title.
+15. **Slide 15 — Editorial Closing (`Teşekkürler / Sorular?`)**: Mirrors Slide 1's architectural poise with speaker attribution, full talk title, and an ochre-iconed pill link to the GitHub repository (`github.com/mustafabugraavci/bir_basamak_yukari`).
 
 ---
 

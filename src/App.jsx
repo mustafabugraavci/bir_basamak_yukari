@@ -6,8 +6,7 @@ import {
   CornersOut,
   ClockCounterClockwise,
   Compass,
-  DownloadSimple,
-  Image as ImageIcon,
+  GithubLogo,
   List,
   Moon,
   SignOut,
@@ -50,7 +49,7 @@ function StepProgress({ current, total }) {
     </ol>
   );
 }
-const PPTX_DOWNLOAD_HREF = '/Bir%20Basamak%20Yukari.pptx';
+const REPO_URL = 'https://github.com/mustafabugraavci/bir_basamak_yukari';
 
 function readInitialTheme() {
   try {
@@ -123,7 +122,6 @@ export function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [toast, setToast] = useState('');
   const [indexOpen, setIndexOpen] = useState(false);
-  const [originalOpen, setOriginalOpen] = useState(false);
   const [scale, setScale] = useState(1);
   const [direction, setDirection] = useState('forward');
   const isCanvas = useMediaQuery(CANVAS_QUERY);
@@ -131,7 +129,6 @@ export function App() {
 
   const stageRef = useRef(null);
   const indexDialogRef = useRef(null);
-  const originalDialogRef = useRef(null);
 
   // Sync theme to DOM + localStorage + theme-color meta
   useEffect(() => {
@@ -161,12 +158,12 @@ export function App() {
         const merged = [];
         for (const item of data) {
           if (item.number <= 7) {
-            merged.push({ ...item, deckNumber: item.number, number: item.number, originalSlide: item.number });
+            merged.push({ ...item, deckNumber: item.number, number: item.number });
           } else {
-            merged.push({ ...item, deckNumber: item.number, number: item.number + 1, originalSlide: item.number });
+            merged.push({ ...item, deckNumber: item.number, number: item.number + 1 });
           }
           if (item.number === 7) {
-            merged.push({ number: 8, kind: 'benchmark', originalSlide: null });
+            merged.push({ number: 8, kind: 'benchmark' });
           }
         }
         setDeck(merged);
@@ -207,16 +204,6 @@ export function App() {
       dialog.close();
     }
   }, [indexOpen]);
-
-  useEffect(() => {
-    const dialog = originalDialogRef.current;
-    if (!dialog) return;
-    if (originalOpen && !dialog.open) {
-      dialog.showModal();
-    } else if (!originalOpen && dialog.open) {
-      dialog.close();
-    }
-  }, [originalOpen]);
 
   const total = deck?.length || 16;
 
@@ -260,7 +247,7 @@ export function App() {
   // Keyboard navigation
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (indexOpen || originalOpen) return;
+      if (indexOpen) return;
       if (document.querySelector('dialog[open]')) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = event.target?.tagName;
@@ -304,7 +291,7 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [current, total, goTo, indexOpen, originalOpen]);
+  }, [current, total, goTo, indexOpen]);
 
   const toggleFullscreen = async () => {
     try {
@@ -322,9 +309,6 @@ export function App() {
   const activeChapter = getChapterForSlide(current);
   const paddedCurrent = String(current).padStart(2, '0');
   const paddedTotal = String(total).padStart(2, '0');
-  const originalNum = activeSlide?.originalSlide ?? null;
-  const paddedOriginal = originalNum ? String(originalNum).padStart(2, '0') : null;
-  const originalSlideSrc = paddedOriginal ? `/slides/slide-${paddedOriginal}.jpg` : null;
 
   return (
     <>
@@ -561,67 +545,14 @@ export function App() {
             </div>
 
             <footer className="modal-foot">
-              {originalSlideSrc ? (
-                <button
-                  type="button"
-                  className="text-btn"
-                  onClick={() => {
-                    setIndexOpen(false);
-                    setOriginalOpen(true);
-                  }}
-                >
-                  <ImageIcon size={18} weight="regular" aria-hidden="true" />
-                  <span>Orijinal Slayt ({paddedOriginal})</span>
-                </button>
-              ) : (
-                <span className="slide-counter">Canlı sunucu slaydı</span>
-              )}
-              <a className="text-btn" href={PPTX_DOWNLOAD_HREF} download="Bir Basamak Yukari.pptx">
-                <DownloadSimple size={18} weight="regular" aria-hidden="true" />
-                <span>PPTX İndir</span>
+              <span className="slide-counter tabular">
+                {paddedCurrent} / {paddedTotal}
+              </span>
+              <a className="text-btn" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                <GithubLogo size={18} weight="regular" aria-hidden="true" />
+                <span>Kaynak Kod</span>
               </a>
             </footer>
-          </div>
-        </dialog>
-
-        <dialog
-          ref={originalDialogRef}
-          className="modal modal-original"
-          closedby="any"
-          onClose={() => setOriginalOpen(false)}
-          onCancel={() => setOriginalOpen(false)}
-          onClick={(e) => {
-            if (e.target === originalDialogRef.current) setOriginalOpen(false);
-          }}
-          aria-labelledby="original-modal-title"
-        >
-          <div className="modal-panel">
-            <header className="modal-head">
-              <div>
-                <p className="eyebrow">Orijinal PowerPoint Slaydı</p>
-                <h2 id="original-modal-title">
-                  Slayt {paddedOriginal || paddedCurrent} — {SLIDE_TITLES[current]}
-                </h2>
-              </div>
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={() => setOriginalOpen(false)}
-                aria-label="Orijinal slayt önizlemesini kapat"
-              >
-                <X size={18} />
-              </button>
-            </header>
-            <figure className="original-figure">
-              {originalOpen && originalSlideSrc ? (
-                <img
-                  src={originalSlideSrc}
-                  alt={`Orijinal PowerPoint slayt ${originalNum} görüntüsü`}
-                  width={900}
-                  height={506}
-                />
-              ) : null}
-            </figure>
           </div>
         </dialog>
       </div>

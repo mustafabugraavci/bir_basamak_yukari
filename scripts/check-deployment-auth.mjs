@@ -12,9 +12,8 @@ const paths = [
   '/index.html',
   '/assets/deck.json',
   '/api/benchmark/meta',
-  '/slides/slide-01.jpg',
-  '/slides/slide-15.jpg',
-  '/Bir%20Basamak%20Yukari.pptx',
+  '/media/exoskeleton.mp4',
+  '/logos/kilavuz.png',
 ];
 
 let failed = false;

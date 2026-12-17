@@ -10,11 +10,7 @@ Bu metin, web sunumundaki 16 slaytı sırayla izler. Konuşma yaklaşık 41 daki
 
 *\[Slayt 1, kapak. Sahneye çık, salona bak, bir saniye bekle.\]*
 
-Herkese merhaba. Başlamadan bir soru: Bu hafta yapay zekâya kod yazdıran el kaldırabilir mi?
-
-*\[Elleri say, gülümse.\]*
-
-Güzel. O zaman doğru yerdeyiz. Bugün size araçların hikâyesinden bir kesit anlatacağım: makineye her iş devrettiğimizde bize ne olduğunu. Başlık “Bir Basamak Yukarı”. Neden basamak dediğimi sona doğru göreceksiniz.
+Herkese merhaba. Bugün size araçların hikâyesinden bir kesit anlatacağım: makineye her iş devrettiğimizde bize ne olduğunu. Başlık “Bir Basamak Yukarı”. Neden basamak dediğimi sona doğru göreceksiniz.
 
 *\[Slayt 2: Compute. Kelimeyi okuttur, birkaç saniye sessiz kal.\]*
 
@@ -83,7 +79,7 @@ Bu mesleğin hikâyesi çok eski.
 
 **1935, NACA Langley.** Beş kadınla ilk “computer pool” kuruldu. 1946’ya gelindiğinde yaklaşık 400 kadın çalışıyordu. Az önce gördüğünüz ilan, bu ekibin ilanıydı.
 
-**1945, ENIAC.** Ordu, yaklaşık 100 insan hesaplayıcı arasından altı kadını ENIAC’ın ilk programcıları olarak seçti. İronik olan şu: Makine, tam da bu hesaplayıcıların işini devralmak için yapılmıştı. Ama onu programlayabilecek başka kimse yoktu. Yani ilk developer’lar, kendi işini otomatikleştiren makineyi programlayan insanlardı. Ve 1946’daki tanıtımda adları bile anılmadı.
+**1945, ENIAC.** Ordu, yaklaşık 100 insan hesaplayıcı arasından altı kadını ENIAC’ın ilk programcıları olarak seçti. İronik olan şu: Makine, tam da bu hesaplayıcıların işini devralmak için yapılmıştı. Ama onu programlayabilecek başka kimse yoktu. Yani ilk developer’lar, kendi işini otomatikleştiren makineyi programlayan insanlardı.
 
 *\[Alttaki kutuyu göster.\]*
 
@@ -97,7 +93,7 @@ Bu mesleğin hikâyesi çok eski.
 
 Bu merdiveni hepiniz biliyorsunuz, çünkü her gün üstünde çalışıyorsunuz. Her basamakta makineye bir iş devrettik ve karşılığında daha büyük bir problemle uğraşmaya başladık.
 
-**Makine kodu, 1940’lar.** Devredilen bir şey yok. Anahtarları ve sayıları elle giriyorsunuz. Tek bir hesabı doğru çalıştırmak bile büyük iş.
+**Makine kodu, 1940’lar.** Başlangıç noktası kabul edersek, anahtarları ve sayıları elle giriyorsunuz. Tek bir hesabı doğru çalıştırmak bile büyük iş.
 
 **Assembly, 1940’ların sonu.** Sayı yerine `mov`, `add` gibi isimler yazıyoruz, adresleri etiketlere bırakıyoruz. Karşılığında daha uzun programlar yazmaya başlıyoruz.
 
@@ -107,7 +103,7 @@ Bu merdiveni hepiniz biliyorsunuz, çünkü her gün üstünde çalışıyorsunu
 
 **Python, 1990’lar.** `malloc` yok, `free` yok; belleği garbage collector yönetiyor. Veri bilimi, web, otomasyon; bir anda herkes yazılım yazabiliyor.
 
-**Doğal dil ve yapay zekâ, 2020’ler.** Bu sefer kod yazmanın bir kısmını devrediyoruz. Fonksiyonu tarif ediyorsunuz, kodu o yazıyor. Sizin yeni işiniz: ne istediğinizi net anlatmak, çıktıyı review etmek, test etmek ve sorumluluğu almak.
+**Doğal dil ve yapay zekâ, 2020’ler.** Bu sefer kod yazmayı devrediyoruz. Siz tarif ediyorsunuz, kodu o yazıyor. Sizin yeni işiniz: ne istediğinizi net anlatmak, çıktıyı gözden geçirmek, test etmek ve sorumluluğu almak.
 
 *\[Sağdaki kesikli çerçeveyi göster, üç saniye bekle.\]*
 
@@ -135,15 +131,13 @@ Aynı problemi üç basamakta çözdüm: Bir dosyadaki kelimeleri saymak. Bu, su
 
 ## Araç kolaylaştı, programcı çoğaldı (slayt 9, 19–21 dk)
 
-*\[Slayt 9. Önce sağdaki itiraz kartını anlat, sonra büyük rakama geç.\]*
+*\[Slayt 9. İtiraz alıntısını göster, okumadan önce bir saniye bekle.\]*
 
 1954’te otomatik programlama fikri ortaya çıktığında programcıların birçoğu buna inanmadı. İtiraz şuydu: “Derleyici, elle yazılmış koddan yavaş olur.” Fortran’ın yaratıcısı John Backus yıllar sonra bu şüpheyi anlatırken, o dönemin programcılarının işlerini yaratıcı bir sanat gibi gördüğünü yazdı. Backus’ın kendi itirafı daha da güzel: Fortran’ı biraz da tembelliğinden yazmış. Program yazmayı sevmediği için, yazmayı kolaylaştıran bir sistem yapmış. Az önce gördüğünüz gibi, sonunda haklı çıktı.
 
-Peki bu kolaylık programcıları azalttı mı? Ekrandaki rakam %123. Avrupa Birliği’nde bilişim uzmanlarının sayısı 2011 ile 2023 arasında iki katından fazla arttı: 1,24 milyondan 2,76 milyona.
+*\[Alttaki cümleyi göster.\]*
 
-Bugün kimse assembly yazmıyor, ama bu işi yapan insan sayısı katlandı.
-
-*\[Dikkat: Eurofound verisi otomasyonun etkisini ölçmüyor. “Araçlar yüzünden arttı” deme; “araçlar programcıyı azaltmadı” de.\]*
+Derleyici programcıyı işsiz bırakmadı. Bugün kimse assembly yazmıyor, ama bu işi yapan insan sayısı azalmadı, arttı.
 
 **Geçiş:** “Bu bir tesadüf mü, yoksa bir kural mı? Bunu üç düşünür çok güzel açıklıyor.”
 
@@ -155,9 +149,9 @@ Bugün kimse assembly yazmıyor, ama bu işi yapan insan sayısı katlandı.
 
 **1986, Fred Brooks: tesadüfi ve özsel karmaşıklık.** Bunu “No Silver Bullet” makalesinden tanıyor olabilirsiniz. Brooks yazılımdaki karmaşıklığı ikiye ayırıyor. Tesadüfi karmaşıklık, araçtan gelen yük: sözdizimi, bellek, build ayarları, boilerplate. Özsel karmaşıklık ise problemin kendisi: Kullanıcı ne istiyor? Edge case’ler neler? Sistem nasıl tasarlanmalı? Araçlar birincisini azaltır, ikincisi hep bizde kalır. Python’da bellekle uğraşmıyorsunuz, ama “bu sistem ne yapmalı?” sorusu hiç kolaylaşmadı.
 
-**1865, William Stanley Jevons: Jevons paradoksu.** Jevons, İngiltere’de kömürün daha verimli kullanılmasını inceliyor ve şaşırtıcı bir şey görüyor: Kaynak verimli kullanılınca toplam tüketim azalmıyor, artıyor. Bunu hepimiz bulutta yaşadık. Sunucu ucuzladı; daha az sunucu kullanmadık, her şeyi buluta taşıdık. Yazılımda da aynısı oldu: Kod yazmak kolaylaştıkça daha az değil, çok daha fazla yazılım yazdık. Az önceki %123 bunun bir izi.
+**1865, William Stanley Jevons: Jevons paradoksu.** Jevons, İngiltere’de kömürün daha verimli kullanılmasını inceliyor ve şaşırtıcı bir şey görüyor: Kaynak verimli kullanılınca toplam tüketim azalmıyor, artıyor. Bunu hepimiz bulutta yaşadık. Sunucu ucuzladı; daha az sunucu kullanmadık, her şeyi buluta taşıdık. Yazılımda da aynısı oldu: Kod yazmak kolaylaştıkça daha az değil, çok daha fazla yazılım yazdık.
 
-**1983, Lisanne Bainbridge: otomasyonun ironileri.** Bainbridge’in tespiti şu: Otomasyon kolay işi alır, insana en zor ve en kritik kısmı bırakır. Uçaklarda otopilot uçağı uçurur, ama işler kötüye gidince kumanda pilota geçer ve pilot en zor anı yönetir. On-call’da nöbet tutan herkes bunu bilir: Auto-scaling, retry’lar, health check’ler kolay vakaları kendi çözer. Gece 3’te pager çaldığında önünüze gelen şey, her zaman en zor vakadır. Yük yok olmaz, yukarı taşınır.
+**1983, Lisanne Bainbridge: otomasyonun ironileri.** Bainbridge’in tespiti şu: Otomasyon kolay işi alır, insana en zor ve en kritik kısmı bırakır. Uçaklarda otopilot uçağı uçurur, ama işler kötüye gidince kumanda pilota geçer ve pilot en zor anı yönetir. On-call’da nöbet tutan herkes bunu bilir: Auto-scaling, retry’lar, health check’ler kolay vakaları kendi çözer. Gece 3’te telefonunuz çaldığında önünüze gelen şey, her zaman en zor vakadır. Yük yok olmaz, yukarı taşınır.
 
 *\[Dikkat: “İş zorlaştı” deme. Salondan “Python yazmak assembly yazmaktan kolay” itirazı gelir; haklılar. “Yük yok olmadı, yukarı taşındı” de.\]*
 
@@ -231,7 +225,7 @@ Stanford’un yeni çalışmasına göre, 22–25 yaş arasındaki gençlerin ya
 
 Ve geliştiriciler için en ilginç veri: METR adlı bir kuruluş, deneyimli 16 açık kaynak geliştiricisiyle randomize bir deney yaptı. Yapay zekâ araçlarıyla görevler %19 daha uzun sürdü. Ama geliştiriciler kendilerini yaklaşık %20 daha hızlı sanıyordu. Örneklem küçük, araçlar 2025 başının araçları. Yine de mesaj net: Hızlandığınızı hissetmek, hızlandığınız anlamına gelmiyor. Ölçün.
 
-Bu verileri şöyle okuyorum: Yapay zekâ tek başına ne iyi ne kötü. Sonucu, onu nasıl kullandığımız, ekiplerimizi nasıl kurduğumuz ve junior’ları nasıl yetiştirdiğimiz belirliyor. Giriş seviyesindeki bu daralma da bana şunu söylüyor: Arkanızdan gelene bir basamak bırakın. Code review’da junior’a sadece “düzelt” demeyin, nedenini anlatın.
+Bu verileri şöyle okuyorum: Yapay zekâ tek başına ne iyi ne kötü. Sonucu, onu nasıl kullandığımız.
 
 **Geçiş:** “Peki gelecek ne getirecek? Tek bir tahmin yapmayacağım; size dört senaryo göstereceğim.”
 
@@ -241,9 +235,9 @@ Bu verileri şöyle okuyorum: Yapay zekâ tek başına ne iyi ne kötü. Sonucu,
 
 Sonucu siz çıkarın.
 
-**1. Niyet yeni programlama dili olur.** Kaynak kodun yerini spesifikasyon alabilir. Ne istediğinizi net tarif etmek, çıktıyı doğrulamak ve sorumluluk almak temel beceri olur. Bir sonraki basamağın adı belki de “ne istediğini net söylemek”.
+**1. Niyet yeni programlama dili olur.** Kaynak kodun yerini spesifikasyon alabilir. Ne istediğinizi net tarif etmek, çıktıyı doğrulamak ve sorumluluk almak temel beceri olur. Bir sonraki basamağın adı belki de “ne istediğini net söylemek”. Burası sıyrılacağımız yer, bir CEO oturup zamanını buna ayırmayacak. İşi yine size delegate edecek. 
 
-**2. Yeni problemler erişilebilir olur.** Bilimde, sağlıkta, altyapıda daha önce denemeye cesaret edemediğimiz işler masaya gelir. Bu, Jevons’ın devamı: Araç kolaylaşınca daha büyük problemlere girişiriz.
+**2. Yeni problemler erişilebilir olur.** Bilimde, sağlıkta, altyapıda daha önce denemeye cesaret edemediğimiz işler masaya gelir. Bu, Jevons’ın devamı: Araç kolaylaşınca daha büyük problemlere girişiriz. Bunun bir örneği de google gibi bir devin RSA şifrelemeden quantum sonrası şifrelemeye geçişidir.
 
 **3. Körelme riski.** Hiç debug etmemiş, hiç bellek hatası görmemiş bir nesil temelleri anlayabilir mi? Junior geliştirici, senior olmayı nasıl öğrenecek? En ciddiye aldığım senaryo bu, çünkü az önceki %19’luk veri de buraya işaret ediyor.
 
@@ -267,11 +261,11 @@ Tüm konuşmayı tek cümleye sığdırıyorum: Elimizdeki araçla neler üreteb
 
 *\[Alttaki çerçeveyi göster.\]*
 
-Ve size bir çağrım var. Bu hafta, yıllardır ertelediğiniz o side project’i açın. Elinizdeki araçla küçük bir prototip çıkarın. Ama bir şartla: Çıktıyı nasıl doğruladığınızı not edin. Bir test, bir checklist, bir ölçüm; ne olursa. Çünkü bugün merdivenin asıl basamağı ikinci kısım: doğrulamak.
+Ve size bir çağrım var. Bu hafta, yıllardır ertelediğiniz o side project’i açın. Elinizdeki araçla küçük bir prototip çıkarın. Ama bir şartla: Çıktıyı nasıl doğruladığınızı not edin. Bir test, bir checklist, bir ölçüm; ne olursa. Çünkü bugün merdivenin asıl basamağı ikinci kısım: doğrulamak. Hayata geçirmek istediğiniz bir iş fikriniz, hayaliniz varsa beni bulun. Bursa Combinator olarak sizinle birbirimize nasıl yardımcı oluruz oturup konuşalım. 
 
 *\[Slayt 16, Teşekkürler.\]*
 
-Dinlediğiniz için teşekkür ederim. Sorularınızı alayım.
+Dinlediğiniz için teşekkür ederim. Bu gördüğünüz sunum bir web uygulaması, linki de ekranda. Sorularınızı alayım.
 
 ### Beklenen sorular ve yaklaşım
 
@@ -298,7 +292,6 @@ Ayrıntılı tarihçe ve veri tabloları önceki dokümanda, Ek, Ek 2 ve Ek 3 b�
 
 - [NASA History, Langley’s Computers, 1935–1970](https://www.nasa.gov/history/langleys-computers-1935-1970/): ilan kartının kaynağı (unvan, maaş, şartlar, işe alım)
 - [Purdue, Women Computers](https://www.cs.purdue.edu/about/womens-history/women_computers.html): New York Times’ta yayımlanmış bir computer ilanı görseli (metni okunamadı)
-- [Eurofound, Annual review 2023](https://www.lavorosi.it/wp-content/uploads/documenti/PRASSI_2024/eurofund-i-cambiamenti-della-struttura-occupazionale-nell-unione-europea-2023_compressed__1_.pdf): bilişim uzmanları ve programlama sektörü verileri
 - [Backus, The History of FORTRAN I, II, and III](https://www.softwarepreservation.org/projects/FORTRAN/paper/p25-backus.pdf): programcıların otomatik programlamaya şüphesi
 - [SIEPR / NBER, Generative AI at Work](https://siepr.stanford.edu/publications/working-paper/generative-ai-work) ve [Stanford GSB](https://www.gsb.stanford.edu/insights/generative-ai-boost-can-boost-productivity-without-replacing-workers): %34, %14–15
 - [GitHub, Copilot deneyi](https://github.blog/2024-06-26-research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/): %55
